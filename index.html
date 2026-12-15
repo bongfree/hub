@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OG.Lab 실험실 · @zfreedom</title>
+  <meta name="description" content="14년 차 촬영감독 · 전 개발PM의 실전 AI 툴, 부산 맛집 지도, 검증 특가 큐레이션 허브" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #14161a;
+      --muted: #5f6672;
+      --line: #e6e8ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --orange: #ea580c;
+      --orange-soft: #fff7ed;
+      --green: #0f766e;
+      --green-soft: #f0fdfa;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+    }
+    /* Profile Hero */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .pill.gray {
+      background: #f1f3f7;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    /* Section */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 26px 4px 12px;
+    }
+    .sec-head h2 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .sec-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    /* Cards */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .item:hover {
+      transform: translateY(-1px);
+      border-color: #cbd5e1;
+    }
+    .item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      background: #f3f5f9;
+    }
+    .icon.blue { background: var(--accent-soft); }
+    .icon.orange { background: var(--orange-soft); }
+    .icon.green { background: var(--green-soft); }
+    .item-body { min-width: 0; }
+    .item-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--orange-soft);
+      color: var(--orange);
+    }
+    .tag.blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .item-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .arrow {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    /* Deal Grid */
+    .deal-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .deal-meta { min-width: 0; }
+    .deal-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .deal-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .deal-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--orange);
+    }
+    .deal-price del {
+      font-size: 12px;
+      font-weight: 500;
+      color: #9ca3af;
+      margin-left: 6px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: var(--text);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn.blue { background: var(--accent); }
+    .btn.ghost {
+      background: #f1f3f7;
+      color: var(--text);
+    }
+    /* Footer */
+    footer {
+      margin-top: 34px;
+      padding: 16px 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: #7b818e;
+      line-height: 1.6;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="pill">OG.Lab · @zfreedom</span>
+        <span class="pill gray">14년 차 촬영감독 · 전 개발PM</span>
+      </div>
+      <h1>실전 AI · 로컬 큐레이션 실험실</h1>
+      <p>직접 만들고 써 본 무료 툴·아카이브와, 최저가 비교 끝낸 실속 특가만 모아 둡니다.</p>
+    </header>
+
+    <div class="sec-head">
+      <h2>🎁 무료 공개 툴 · 아카이브</h2>
+      <span>회원가입 없이 바로 사용</span>
+    </div>
+    <section class="stack" id="free-tools"></section>
+
+    <div class="sec-head">
+      <h2>⚡ 최저가 검증 특가</h2>
+      <span>배송비 포함 실구매가 비교</span>
+    </div>
+    <section class="stack" id="deals"></section>
+
+    <div class="sec-head">
+      <h2>💼 외주 · 제작 의뢰</h2>
+      <span>OG.Lab 스튜디오</span>
+    </div>
+    <section class="stack" id="services"></section>
+
+    <footer>
+      이 페이지에는 쿠팡 파트너스 및 캐치셀 제휴 링크가 포함되어 있으며, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.<br />
+      © 2026 OG.Lab (og-lab.com) · 문의: og-lab.com
+    </footer>
+  </div>
+
+  <script>
+    // 여기 배열만 수정하면 페이지 내용이 바로 바뀝니다.
+    const FREE_TOOLS = [
+      {
+        icon: "🗺️",
+        tone: "orange",
+        title: "부산 맛집 아카이브",
+        tag: "101곳+ 실전",
+        tagTone: "",
+        desc: "광고·협찬 없이 직접 먹어보고 모은 부산 16개 구·군 맛집 지도",
+        url: "https://picks.og-lab.com/",
+        cta: "열기 ↗"
+      },
+      {
+        icon: "🎬",
+        tone: "blue",
+        title: "로컬 HTML 모션 썸네일 스튜디오 스킬",
+        tag: "SKILL.md",
+        tagTone: "blue",
+        desc: "API·유료 툴 없이 브라우저에서 비·눈·조명 모션 넣고 1080p MP4/GIF 추출",
+        url: "./assets/motion-thumbnail-studio_SKILL.md",
+        cta: "다운 ⬇",
+        download: true
+      },
+      {
+        icon: "🎧",
+        tone: "green",
+        title: "groovebrewlab AI 음악 작업실",
+        tag: "유튜브",
+        tagTone: "blue",
+        desc: "작업·드라이브할 때 틀어두는 AI 로파이 & 시티팝 플레이리스트",
+        url: "https://www.youtube.com/@groovebrewlab",
+        cta: "듣기 ↗"
+      }
+    ];
+
+    const DEALS = [
+      {
+        badge: "캐치셀 · 무료배송",
+        title: "나랑드사이다 245ml × 30캔",
+        price: "11,900원",
+        compare: "G마켓 본사몰 13,840원",
+        url: "https://link.catchsell.co.kr/ZPsos3Lj"
+      },
+      {
+        badge: "캐치셀 · 무료배송",
+        title: "포카리스웨트 340ml × 24캔",
+        price: "13,900원",
+        compare: "다나와 최저 16,310원",
+        url: "https://link.catchsell.co.kr/1ZSEphyI"
+      },
+      {
+        badge: "쿠팡 파트너스 · 촬영장비",
+        title: "삼양 AF 14-24mm F2.8 FE (링크 업데이트 예정)",
+        price: "실시간 특가 확인",
+        compare: "",
+        url: "https://www.coupang.com/"
+      }
+    ];
+
+    const SERVICES = [
+      {
+        icon: "⚡",
+        tone: "blue",
+        title: "소상공인 원페이지 + 텔레그램 알림 + AI검색 GEO",
+        tag: "크몽 오픈 예정",
+        tagTone: "blue",
+        desc: "25만 원부터 · 고객 문의 즉시 텔레그램 실시간 알림 연동",
+        url: "https://og-lab.com/",
+        cta: "문의 ↗"
+      },
+      {
+        icon: "📷",
+        tone: "gray",
+        title: "기업 행사·컨퍼런스 사진·영상 촬영",
+        tag: "부산·경남",
+        tagTone: "",
+        desc: "14년 차 촬영감독 직접 촬영 · 빠른 납품 & 세금계산서 발행",
+        url: "https://og-lab.com/",
+        cta: "견적 ↗"
+      }
+    ];
+
+    document.getElementById("free-tools").innerHTML = FREE_TOOLS.map(item => `
+      <a class="item" href="${item.url}" ${item.download ? 'download' : 'target="_blank" rel="noopener"'}>
+        <div class="item-left">
+          <div class="icon ${item.tone}">${item.icon}</div>
+          <div class="item-body">
+            <div class="item-title">
+              ${item.title}
+              ${item.tag ? `<span class="tag ${item.tagTone}">${item.tag}</span>` : ""}
+            </div>
+            <div class="item-desc">${item.desc}</div>
+          </div>
+        </div>
+        <span class="arrow">${item.cta}</span>
+      </a>
+    `).join("");
+
+    document.getElementById("deals").innerHTML = DEALS.map(d => `
+      <div class="deal-card">
+        <div class="deal-meta">
+          <span class="deal-badge">${d.badge}</span>
+          <div class="deal-title">${d.title}</div>
+          <div class="deal-price">
+            ${d.price}
+            ${d.compare ? `<del>${d.compare}</del>` : ""}
+          </div>
+        </div>
+        <a class="btn" href="${d.url}" target="_blank" rel="noopener">최저가 보기</a>
+      </div>
+    `).join("");
+
+    document.getElementById("services").innerHTML = SERVICES.map(item => `
+      <a class="item" href="${item.url}" target="_blank" rel="noopener">
+        <div class="item-left">
+          <div class="icon ${item.tone}">${item.icon}</div>
+          <div class="item-body">
+            <div class="item-title">
+              ${item.title}
+              ${item.tag ? `<span class="tag ${item.tagTone}">${item.tag}</span>` : ""}
+            </div>
+            <div class="item-desc">${item.desc}</div>
+          </div>
+        </div>
+        <span class="arrow">${item.cta}</span>
+      </a>
+    `).join("");
+  </script>
+</body>
+</html>
