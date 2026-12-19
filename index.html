@@ -257,6 +257,16 @@
     }
     .row:active .ico { transform: scale(0.94); }
     .row:focus-visible { outline: 2px solid var(--sec, var(--accent)); outline-offset: 2px; }
+    /* <button> 카드도 <a> 카드와 동일하게 보이도록 기본 스타일 초기화 */
+    button.row {
+      width: 100%;
+      margin: 0;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
 
     /* 아이콘 타일 (파스텔 틴트) */
     .ico {
@@ -423,6 +433,146 @@
     }
     footer a:hover { color: var(--accent); border-color: currentColor; }
 
+    /* ── 안내 모달 ── */
+    body.modal-open { overflow: hidden; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.52);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      overflow-y: auto;
+    }
+    .modal[hidden] { display: none; }
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      padding: 30px 24px 24px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: 0 28px 60px -24px rgba(15, 23, 42, 0.45);
+      text-align: center;
+      animation: modal-in 0.2s ease both;
+    }
+    .modal-card:focus { outline: none; }
+    @keyframes modal-in {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      margin: 0;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--muted);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .modal-close:hover { background: #e2e8f0; color: var(--text); }
+    .modal-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .modal-title {
+      margin: 2px 18px 10px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: var(--text);
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+    .modal-desc {
+      margin: 0 4px 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .modal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .modal-btn:active { transform: scale(0.98); }
+    .modal-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .modal-btn-yt {
+      border: 1px solid #e2dbff;
+      background: #f6f4ff;
+      color: #5b21b6;
+    }
+    .modal-btn-yt:hover { background: #ede8ff; border-color: #d0c0f5; }
+    .modal-btn-dl {
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.9);
+    }
+    .modal-btn-dl:hover { transform: translateY(-1px); box-shadow: 0 14px 26px -12px rgba(37, 99, 235, 0.95); }
+    .modal-btn-dl[aria-disabled="true"] {
+      border-color: var(--line);
+      background: #eef1f6;
+      box-shadow: none;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+    .modal-btn-dl[aria-disabled="true"]:hover { transform: none; box-shadow: none; }
+    .modal-btn-dl[aria-disabled="true"]:active { transform: none; }
+    .modal-hint {
+      margin: 2px 4px 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+    .modal-hint[hidden] { display: none; }
+    .modal-btn-yt.is-attn { animation: nudge 0.45s ease; }
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); }
+      30% { transform: translateX(-3px); }
+      70% { transform: translateX(3px); }
+    }
+
     /* ── 반응형 ── */
     @media (max-width: 420px) {
       .wrap { padding: 28px 14px 44px; }
@@ -443,7 +593,8 @@
       .row.wide { padding: 18px 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .row, .ico, .go, footer a { transition: none; }
+      .row, .ico, .go, footer a, .modal-close, .modal-btn { transition: none; }
+      .modal-card, .modal-btn-yt.is-attn { animation: none; }
     }
   </style>
 </head>
@@ -489,14 +640,14 @@
             <div class="row-sub">작업·드라이브 AI 로파이 &amp; 시티팝</div>
           </div>
         </a>
-        <a class="row card tint-mint" href="./assets/motion-thumbnail-studio_SKILL.md" download>
+        <button type="button" class="row card tint-mint" data-modal-open="motionSkillModal" aria-haspopup="dialog" aria-controls="motionSkillModal">
           <div class="ico" aria-hidden="true">🎬</div>
           <div class="top"><span class="go" aria-hidden="true">↓</span></div>
           <div class="row-text">
             <div class="row-title">모션 썸네일 스튜디오 스킬</div>
             <div class="row-sub">로컬 HTML 1080p MP4·GIF 추출 (SKILL.md)</div>
           </div>
-        </a>
+        </button>
       </div>
     </section>
 
@@ -628,6 +779,19 @@
     </footer>
   </main>
 
+  <div class="modal" id="motionSkillModal" role="dialog" aria-modal="true" aria-labelledby="motionSkillModalTitle" aria-describedby="motionSkillModalDesc" hidden>
+    <div class="modal-card" role="document" tabindex="-1">
+      <button type="button" class="modal-close" data-modal-close aria-label="닫기">✕</button>
+      <h2 class="modal-title" id="motionSkillModalTitle">🎬 모션 썸네일 스튜디오 스킬</h2>
+      <p class="modal-desc" id="motionSkillModalDesc">이 스킬로 실제 제작·운영 중인 유튜브 채널도 함께 구경해 보세요!</p>
+      <div class="modal-actions">
+        <a class="modal-btn modal-btn-yt" id="motionSkillVisit" href="https://www.youtube.com/@groovebrewlab?sub_confirmation=1" target="_blank" rel="noopener">🎵 1. groovebrewlab 채널 구경하기 (구독 응원 🙏)</a>
+        <a class="modal-btn modal-btn-dl" id="motionSkillDownload" href="./assets/motion-thumbnail-studio_SKILL.md" download="motion-thumbnail-studio_SKILL.md" aria-disabled="true" aria-describedby="motionSkillLockHint">⬇️ 2. SKILL.md 파일 다운로드</a>
+        <p class="modal-hint" id="motionSkillLockHint">위 채널을 한 번 눌러 구경하시면 바로 열려요!</p>
+      </div>
+    </div>
+  </div>
+
   <script>
     // 링크 목록은 위 HTML에 그대로 들어 있습니다(자바스크립트 없이도 검색엔진·AI 크롤러가 읽습니다).
     // 이 스크립트는 앞으로 행을 추가할 때 빠뜨린 외부 링크 속성만 보정하는 보조 장치입니다.
@@ -638,6 +802,88 @@
         if (!row.getAttribute('rel')) row.setAttribute('rel', 'noopener');
       }
     });
+
+    // 모션 썸네일 스킬 카드 → groovebrewlab 안내 모달
+    (function () {
+      var modal = document.getElementById('motionSkillModal');
+      if (!modal) return;
+      var openBtn = document.querySelector('[data-modal-open="motionSkillModal"]');
+      var card = modal.querySelector('.modal-card');
+      var visitBtn = document.getElementById('motionSkillVisit');
+      var downloadBtn = document.getElementById('motionSkillDownload');
+      var lockHint = document.getElementById('motionSkillLockHint');
+      var STORAGE_KEY = 'ogHubMotionSkillUnlocked';
+      var lastFocus = null;
+
+      function isUnlocked() {
+        try { return window.localStorage.getItem(STORAGE_KEY) === '1'; } catch (err) { return false; }
+      }
+      function setUnlocked(save) {
+        if (downloadBtn) downloadBtn.removeAttribute('aria-disabled');
+        if (lockHint) lockHint.hidden = true;
+        if (save) {
+          try { window.localStorage.setItem(STORAGE_KEY, '1'); } catch (err) {}
+        }
+      }
+      if (isUnlocked()) setUnlocked(false);
+
+      if (visitBtn) {
+        visitBtn.addEventListener('click', function () {
+          setUnlocked(true);
+        });
+      }
+      if (downloadBtn) {
+        downloadBtn.addEventListener('click', function (e) {
+          if (downloadBtn.getAttribute('aria-disabled') === 'true') {
+            e.preventDefault();
+            if (visitBtn) {
+              visitBtn.classList.remove('is-attn');
+              void visitBtn.offsetWidth;
+              visitBtn.classList.add('is-attn');
+              visitBtn.focus();
+            }
+          }
+        });
+      }
+
+      function openModal() {
+        lastFocus = document.activeElement;
+        modal.hidden = false;
+        document.body.classList.add('modal-open');
+        card.focus();
+      }
+      function closeModal() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        document.body.classList.remove('modal-open');
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      modal.querySelectorAll('[data-modal-close]').forEach(function (el) {
+        el.addEventListener('click', closeModal);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (modal.hidden) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+        if (e.key === 'Tab') {
+          var focusables = modal.querySelectorAll('button, a[href]');
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === card)) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    })();
   </script>
 
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "66e0444d5305423e9f5c25524e422374"}'></script><!-- End Cloudflare Web Analytics -->
