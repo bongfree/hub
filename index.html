@@ -49,308 +49,575 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --bg: #f7f8fa;
+      --bg: #f4f6fb;
       --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --line: #e5e7eb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e6e9f0;
       --accent: #2563eb;
       --orange: #ea580c;
+      --toss: #3182f6;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 24px -16px rgba(15, 23, 42, 0.16);
+      --shadow-hover: 0 18px 36px -18px rgba(15, 23, 42, 0.28);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      background: var(--bg);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+      background:
+        radial-gradient(880px 420px at 50% -180px, #dce9ff 0%, rgba(220, 233, 255, 0) 70%),
+        radial-gradient(520px 340px at 100% 6%, rgba(237, 233, 254, 0.6) 0%, rgba(237, 233, 254, 0) 72%),
+        var(--bg);
+      background-repeat: no-repeat;
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
     .wrap {
-      max-width: 520px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 40px 18px 56px;
+      padding: 42px 24px 56px;
     }
+
+    /* ── Hero ── */
     .hero {
       text-align: center;
-      margin-bottom: 32px;
+      padding: 8px 4px 6px;
     }
-    .handle {
-      font-size: 13px;
-      font-weight: 600;
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 7px 14px 7px 11px;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 8px 20px -14px rgba(37, 99, 235, 0.5);
       color: var(--accent);
-      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
       letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #7c3aed);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+      flex-shrink: 0;
     }
     .hero h1 {
-      font-size: 22px;
+      margin-bottom: 10px;
+      padding: 0 4px;
+      color: #15224f;
+      font-size: clamp(24px, 6.6vw, 34px);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 6px;
+      letter-spacing: -0.04em;
+      line-height: 1.24;
+    }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .hero h1 {
+        background: linear-gradient(115deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
     }
     .hero p {
-      font-size: 14px;
+      font-size: clamp(13px, 3.4vw, 14.5px);
       color: var(--muted);
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    .hero-rule {
+      width: 36px;
+      height: 4px;
+      margin: 18px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      opacity: 0.8;
+    }
+
+    /* ── Section ── */
+    .sec { margin-top: 30px; }
+    .sec-free { --sec: #2563eb; --sec-soft: #e6eeff; }
+    .sec-toss { --sec: #1b64da; --sec-soft: #e2efff; }
+    .sec-deals { --sec: #ea580c; --sec-soft: #ffeadb; }
+    .sec-services { --sec: #7c3aed; --sec-soft: #efe9ff; }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 4px 12px;
     }
     .sec-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.02em;
-      margin: 26px 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: #334155;
     }
+    .sec-dot {
+      width: 4px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--sec, var(--accent));
+      flex-shrink: 0;
+    }
+    .sec-count {
+      margin-left: auto;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--sec-soft, #e8efff);
+      color: var(--sec, var(--accent));
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.45;
+    }
+
+    /* ── 2열 Bento 그리드 ── */
     .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
     .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 13px 16px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
-    }
-    .row:hover {
-      transform: translateY(-1px);
-      border-color: #cbd5e1;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    }
-    .row-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "ico  .    top"
+        "text text text";
+      align-items: start;
+      column-gap: 8px;
+      row-gap: 10px;
       min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
     }
+    .row.has-chips {
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "ico   .     top"
+        "text  text  text"
+        "chips chips chips";
+    }
+    .row.wide {
+      grid-column: 1 / -1;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto;
+      grid-template-areas: "ico text top";
+      align-items: center;
+      padding: 16px;
+    }
+    .row.wide.has-chips {
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        "ico text  top"
+        "ico chips top";
+    }
+    .sec-toss .row {
+      border-color: #e1ecff;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+    /* 호버 · 터치 입체감 */
+    @media (hover: hover) {
+      .row:hover {
+        transform: translateY(-3px);
+        border-color: #cbd7ea;
+        box-shadow: var(--shadow-hover);
+      }
+      .sec-free .row:hover { border-color: #bdcdf5; }
+      .sec-toss .row:hover { border-color: #b3d1ff; }
+      .sec-deals .row:hover { border-color: #f6c9a5; }
+      .sec-services .row:hover { border-color: #d0c0f5; }
+      .row:hover .ico { transform: translateY(-2px) rotate(-4deg) scale(1.05); }
+      .row:hover .go { background: var(--sec, var(--text)); color: #fff; transform: translate(1px, -1px); }
+    }
+    .row:active {
+      transform: translateY(-1px) scale(0.98);
+      box-shadow: 0 6px 16px -12px rgba(15, 23, 42, 0.28);
+    }
+    .row:active .ico { transform: scale(0.94); }
+    .row:focus-visible { outline: 2px solid var(--sec, var(--accent)); outline-offset: 2px; }
+
+    /* 아이콘 타일 (파스텔 틴트) */
     .ico {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #f3f4f6;
+      grid-area: ico;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      width: clamp(40px, 10.4vw, 46px);
+      height: clamp(40px, 10.4vw, 46px);
+      border-radius: 14px;
+      background: #f1f5f9;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      font-size: clamp(19px, 4.9vw, 22px);
+      line-height: 1;
       flex-shrink: 0;
+      transition: transform 0.18s ease;
     }
-    .row-text { min-width: 0; }
-    .row-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .row.wide .ico {
+      width: clamp(44px, 11vw, 52px);
+      height: clamp(44px, 11vw, 52px);
+      border-radius: 16px;
+      font-size: clamp(21px, 5.2vw, 25px);
     }
-    .row-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .row-right {
+    .tint-blue   .ico { background: linear-gradient(145deg, #e4eeff, #d6e5ff); }
+    .tint-peach  .ico { background: linear-gradient(145deg, #ffecdf, #ffe1d1); }
+    .tint-violet .ico { background: linear-gradient(145deg, #ede8ff, #e2dbff); }
+    .tint-mint   .ico { background: linear-gradient(145deg, #def8ed, #cef2e2); }
+    .tint-toss   .ico { background: linear-gradient(145deg, #e3f0ff, #d3e6ff); }
+    .tint-toss2  .ico { background: linear-gradient(145deg, #e7edff, #d8e3ff); }
+    .tint-toss3  .ico { background: linear-gradient(145deg, #e4f4ff, #d3ecff); }
+    .tint-toss4  .ico { background: linear-gradient(145deg, #e8f1ff, #d9e9ff); }
+    .tint-toss5  .ico { background: linear-gradient(145deg, #e6eeff, #d5e4ff); }
+    .tint-sky    .ico { background: linear-gradient(145deg, #e2f3ff, #d0ebff); }
+    .tint-cyan   .ico { background: linear-gradient(145deg, #dff6f8, #cbeeff); }
+    .tint-amber  .ico { background: linear-gradient(145deg, #fff2d9, #ffe6bd); }
+    .tint-rose   .ico { background: linear-gradient(145deg, #ffe6ee, #ffd7e3); }
+
+    .top {
+      grid-area: top;
       display: flex;
       align-items: center;
+      justify-self: end;
       gap: 6px;
-      flex-shrink: 0;
-      font-size: 13.5px;
+    }
+    .go {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 13px;
       font-weight: 700;
-      color: var(--muted);
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
     }
-    .row-right .price {
-      color: var(--orange);
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 10px;
       font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.25;
     }
+    .badge-new {
+      background: linear-gradient(135deg, #4593ff, #1b64da);
+      color: #fff;
+      box-shadow: 0 4px 10px -4px rgba(49, 130, 246, 0.8);
+    }
+
+    .row-text { grid-area: text; min-width: 0; }
+    .row-title {
+      font-size: clamp(13.5px, 3.5vw, 15px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.36;
+      color: var(--text);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    .row-sub {
+      margin-top: 4px;
+      font-size: clamp(11px, 2.9vw, 12.5px);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    .row-sub strong { font-weight: 800; }
+    .nw { white-space: nowrap; }
+    .sec-free .row-sub strong { color: #dd5a1e; }
+    .sec-services .row-sub strong { color: #6d28d9; }
+
+    /* 컬러 배지 · 칩 */
+    .chips {
+      grid-area: chips;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .chip-price {
+      padding: 5px 9px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      box-shadow: 0 5px 12px -5px rgba(234, 88, 12, 0.65);
+      color: #fff;
+      font-size: clamp(12px, 3.1vw, 14px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .chip-ship {
+      background: #e2f6ed;
+      color: #047857;
+    }
+    .chip-off {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      box-shadow: 0 5px 12px -5px rgba(225, 29, 72, 0.6);
+      color: #fff;
+    }
+    .row.wide .chip-price {
+      padding: 6px 11px;
+      font-size: clamp(14px, 3.6vw, 16px);
+    }
+
     footer {
-      margin-top: 38px;
-      padding-top: 18px;
+      margin-top: 40px;
+      padding-top: 20px;
       border-top: 1px solid var(--line);
       text-align: center;
       font-size: 11.5px;
-      color: #9ca3af;
-      line-height: 1.6;
+      color: #94a3b8;
+      line-height: 1.7;
+      word-break: keep-all;
     }
     footer a {
-      color: #9ca3af;
+      color: #64748b;
+      font-weight: 600;
       text-decoration: none;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid #cbd5e1;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
     footer a:hover { color: var(--accent); border-color: currentColor; }
+
+    /* ── 반응형 ── */
+    @media (max-width: 420px) {
+      .wrap { padding: 28px 14px 44px; }
+      .hero { padding-top: 4px; }
+      .hero h1 { margin-bottom: 8px; }
+      .sec { margin-top: 26px; }
+      .sec-head { margin: 0 2px 10px; }
+      .stack { gap: 10px; }
+      .row { padding: 13px 12px; border-radius: 18px; column-gap: 7px; row-gap: 9px; }
+      .row.wide { padding: 14px 13px; }
+      .row.wide.has-chips { row-gap: 8px; }
+      .sec-count { padding: 2px 7px; }
+    }
+    @media (min-width: 640px) {
+      .sec { margin-top: 34px; }
+      .stack { gap: 14px; }
+      .row { padding: 17px 16px; border-radius: 22px; }
+      .row.wide { padding: 18px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .row, .ico, .go, footer a { transition: none; }
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
     <header class="hero">
-      <div class="handle">OG.Lab · @zfreedom</div>
+      <div class="hero-badge">
+        <span class="hero-dot" aria-hidden="true"></span>
+        OG.Lab · @zfreedom
+      </div>
       <h1>실전 AI · 로컬 큐레이션</h1>
       <p>직접 만든 무료 툴과 최저가 검증 특가만 둡니다.</p>
+      <div class="hero-rule" aria-hidden="true"></div>
     </header>
 
-    <div class="sec-label">무료 툴 · 아카이브</div>
-    <section class="stack" id="free-tools">
-      <a class="row" href="https://keyword.og-lab.com/" target="_blank" rel="noopener">
-        <div class="row-left">
+    <section class="sec sec-free" id="free-tools" aria-labelledby="free-tools-label">
+      <div class="sec-head">
+        <h2 class="sec-label" id="free-tools-label"><span class="sec-dot" aria-hidden="true"></span>무료 툴 · 아카이브</h2>
+        <span class="sec-count">4개</span>
+      </div>
+      <div class="stack grid">
+        <a class="row card tint-blue" href="https://keyword.og-lab.com/" target="_blank" rel="noopener">
           <div class="ico" aria-hidden="true">🔍</div>
+          <div class="top"><span class="go" aria-hidden="true">↗</span></div>
           <div class="row-text">
             <div class="row-title">키워드 대량 조회기</div>
-            <div class="row-sub">실시간 트렌드 &amp; 유튜브·네이버 수요 분석</div>
+            <div class="row-sub">실시간 트렌드 &amp; <span class="nw">유튜브·네이버</span> 수요 분석</div>
           </div>
-        </div>
-        <div class="row-right"><span aria-hidden="true">↗</span></div>
-      </a>
-      <a class="row" href="https://picks.og-lab.com/" target="_blank" rel="noopener">
-        <div class="row-left">
+        </a>
+        <a class="row card tint-peach" href="https://picks.og-lab.com/" target="_blank" rel="noopener">
           <div class="ico" aria-hidden="true">🗺️</div>
+          <div class="top"><span class="go" aria-hidden="true">↗</span></div>
           <div class="row-text">
             <div class="row-title">부산 맛집 아카이브</div>
-            <div class="row-sub">직접 가본 부산 101곳+ 맛집 지도</div>
+            <div class="row-sub">직접 가본 부산 <strong>102곳+</strong> 맛집 지도</div>
           </div>
-        </div>
-        <div class="row-right"><span aria-hidden="true">↗</span></div>
-      </a>
-      <a class="row" href="https://www.youtube.com/@groovebrewlab" target="_blank" rel="noopener">
-        <div class="row-left">
+        </a>
+        <a class="row card tint-violet" href="https://www.youtube.com/@groovebrewlab" target="_blank" rel="noopener">
           <div class="ico" aria-hidden="true">🎧</div>
+          <div class="top"><span class="go" aria-hidden="true">↗</span></div>
           <div class="row-text">
             <div class="row-title">groovebrewlab</div>
             <div class="row-sub">작업·드라이브 AI 로파이 &amp; 시티팝</div>
           </div>
-        </div>
-        <div class="row-right"><span aria-hidden="true">↗</span></div>
-      </a>
-      <a class="row" href="https://minion.toss.im/FobX4tX" target="_blank" rel="noopener">
-        <div class="row-left">
-          <div class="ico" aria-hidden="true">⏱️</div>
-          <div class="row-text">
-            <div class="row-title">만원 딱 멈추기 (토스 미니앱)</div>
-            <div class="row-sub">10,000원에 딱 멈추는 10초 감각 타이밍 게임 · 토스 앱 바로 열기</div>
-          </div>
-        </div>
-        <div class="row-right"><span aria-hidden="true">↗</span></div>
-      </a>
-      <a class="row" href="https://minion.toss.im/BINJ6Vm3" target="_blank" rel="noopener">
-        <div class="row-left">
-          <div class="ico" aria-hidden="true">🎭</div>
-          <div class="row-text">
-            <div class="row-title">부캐 작명소 (토스 미니앱)</div>
-            <div class="row-sub">나와 찰떡인 부캐 이름·컨셉 10초 완성 · 토스 앱 바로 열기</div>
-          </div>
-        </div>
-        <div class="row-right"><span aria-hidden="true">↗</span></div>
-      </a>
-      <a class="row" href="https://minion.toss.im/dpXIy4Y7" target="_blank" rel="noopener">
-        <div class="row-left">
-          <div class="ico" aria-hidden="true">💸</div>
-          <div class="row-text">
-            <div class="row-title">1년 뒤 통장 계산기 (토스 미니앱)</div>
-            <div class="row-sub">오늘 아낀 커피값, 1년 뒤 얼마가 될까 · 토스 앱 바로 열기</div>
-          </div>
-        </div>
-        <div class="row-right"><span aria-hidden="true">↗</span></div>
-      </a>
-      <a class="row" href="https://minion.toss.im/LHit2MEt" target="_blank" rel="noopener">
-        <div class="row-left">
-          <div class="ico" aria-hidden="true">💰</div>
-          <div class="row-text">
-            <div class="row-title">매일 재물 리포트 (토스 미니앱)</div>
-            <div class="row-sub">내 사주로 매일 보는 재물 점수 &amp; 행운 가이드 · 토스 앱 열기</div>
-          </div>
-        </div>
-        <div class="row-right"><span aria-hidden="true">↗</span></div>
-      </a>
-      <a class="row" href="https://minion.toss.im/bVmFahck" target="_blank" rel="noopener">
-        <div class="row-left">
-          <div class="ico" aria-hidden="true">🧾</div>
-          <div class="row-text">
-            <div class="row-title">소비성향 영수증 (토스 미니앱)</div>
-            <div class="row-sub">8문항 10초 내 소비 성향 체크 · 토스 앱 바로 열기</div>
-          </div>
-        </div>
-        <div class="row-right"><span aria-hidden="true">↗</span></div>
-      </a>
-      <a class="row" href="./assets/motion-thumbnail-studio_SKILL.md" download>
-        <div class="row-left">
+        </a>
+        <a class="row card tint-mint" href="./assets/motion-thumbnail-studio_SKILL.md" download>
           <div class="ico" aria-hidden="true">🎬</div>
+          <div class="top"><span class="go" aria-hidden="true">↓</span></div>
           <div class="row-text">
             <div class="row-title">모션 썸네일 스튜디오 스킬</div>
             <div class="row-sub">로컬 HTML 1080p MP4·GIF 추출 (SKILL.md)</div>
           </div>
-        </div>
-        <div class="row-right"><span aria-hidden="true">↓</span></div>
-      </a>
+        </a>
+      </div>
     </section>
 
-    <div class="sec-label">최저가 특가</div>
-    <section class="stack" id="deals">
-      <a class="row" href="https://link.catchsell.co.kr/ZPsos3Lj" target="_blank" rel="noopener">
-        <div class="row-left">
+    <section class="sec sec-toss" id="toss-miniapps" aria-labelledby="toss-label">
+      <div class="sec-head">
+        <h2 class="sec-label" id="toss-label"><span class="sec-dot" aria-hidden="true"></span>토스 미니앱</h2>
+        <span class="sec-count">5개</span>
+      </div>
+      <div class="stack grid">
+        <a class="row card tint-toss" href="https://minion.toss.im/FobX4tX" target="_blank" rel="noopener">
+          <div class="ico" aria-hidden="true">⏱️</div>
+          <div class="top"><span class="badge badge-new">NEW</span><span class="go" aria-hidden="true">↗</span></div>
+          <div class="row-text">
+            <div class="row-title">만원 딱 멈추기</div>
+            <div class="row-sub">10,000원에 딱 멈추는 10초 감각 타이밍 게임 · 토스 앱 바로 열기</div>
+          </div>
+        </a>
+        <a class="row card tint-toss2" href="https://minion.toss.im/BINJ6Vm3" target="_blank" rel="noopener">
+          <div class="ico" aria-hidden="true">🎭</div>
+          <div class="top"><span class="badge badge-new">NEW</span><span class="go" aria-hidden="true">↗</span></div>
+          <div class="row-text">
+            <div class="row-title">부캐 작명소</div>
+            <div class="row-sub">나와 찰떡인 부캐 이름·컨셉 10초 완성 · 토스 앱 바로 열기</div>
+          </div>
+        </a>
+        <a class="row card tint-toss3" href="https://minion.toss.im/dpXIy4Y7" target="_blank" rel="noopener">
+          <div class="ico" aria-hidden="true">💸</div>
+          <div class="top"><span class="go" aria-hidden="true">↗</span></div>
+          <div class="row-text">
+            <div class="row-title">1년 뒤 통장 계산기</div>
+            <div class="row-sub">오늘 아낀 커피값, 1년 뒤 얼마가 될까 · 토스 앱 바로 열기</div>
+          </div>
+        </a>
+        <a class="row card tint-toss4" href="https://minion.toss.im/LHit2MEt" target="_blank" rel="noopener">
+          <div class="ico" aria-hidden="true">💰</div>
+          <div class="top"><span class="go" aria-hidden="true">↗</span></div>
+          <div class="row-text">
+            <div class="row-title">매일 재물 리포트</div>
+            <div class="row-sub">내 사주로 매일 보는 재물 점수 &amp; 행운 가이드 · 토스 앱 열기</div>
+          </div>
+        </a>
+        <a class="row card wide tint-toss5" href="https://minion.toss.im/bVmFahck" target="_blank" rel="noopener">
+          <div class="ico" aria-hidden="true">🧾</div>
+          <div class="top"><span class="go" aria-hidden="true">↗</span></div>
+          <div class="row-text">
+            <div class="row-title">소비성향 영수증</div>
+            <div class="row-sub">8문항 10초 내 소비 성향 체크 · 토스 앱 바로 열기</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec sec-deals" id="deals" aria-labelledby="deals-label">
+      <div class="sec-head">
+        <h2 class="sec-label" id="deals-label"><span class="sec-dot" aria-hidden="true"></span>최저가 특가</h2>
+        <span class="sec-count">3개</span>
+      </div>
+      <div class="stack grid">
+        <a class="row card has-chips tint-sky" href="https://link.catchsell.co.kr/ZPsos3Lj" target="_blank" rel="noopener">
           <div class="ico" aria-hidden="true">🥤</div>
+          <div class="top"><span class="go" aria-hidden="true">↗</span></div>
           <div class="row-text">
             <div class="row-title">나랑드사이다 245ml × 30캔</div>
-            <div class="row-sub">캐치셀 · 무료배송</div>
+            <div class="row-sub">캐치셀</div>
           </div>
-        </div>
-        <div class="row-right">
-          <span class="price">11,900원</span>
-          <span aria-hidden="true">↗</span>
-        </div>
-      </a>
-      <a class="row" href="https://link.catchsell.co.kr/1ZSEphyI" target="_blank" rel="noopener">
-        <div class="row-left">
+          <div class="chips">
+            <span class="chip chip-price">11,900원</span>
+            <span class="chip chip-ship">무료배송</span>
+          </div>
+        </a>
+        <a class="row card has-chips tint-cyan" href="https://link.catchsell.co.kr/1ZSEphyI" target="_blank" rel="noopener">
           <div class="ico" aria-hidden="true">💧</div>
+          <div class="top"><span class="go" aria-hidden="true">↗</span></div>
           <div class="row-text">
             <div class="row-title">포카리스웨트 340ml × 24캔</div>
-            <div class="row-sub">캐치셀 · 무료배송</div>
+            <div class="row-sub">캐치셀</div>
           </div>
-        </div>
-        <div class="row-right">
-          <span class="price">13,900원</span>
-          <span aria-hidden="true">↗</span>
-        </div>
-      </a>
-      <a class="row" href="https://link.coupang.com/a/juGCdrSeo9" target="_blank" rel="noopener">
-        <div class="row-left">
+          <div class="chips">
+            <span class="chip chip-price">13,900원</span>
+            <span class="chip chip-ship">무료배송</span>
+          </div>
+        </a>
+        <a class="row card wide has-chips tint-amber" href="https://link.coupang.com/a/juGCdrSeo9" target="_blank" rel="noopener">
           <div class="ico" aria-hidden="true">📷</div>
+          <div class="top"><span class="go" aria-hidden="true">↗</span></div>
           <div class="row-text">
             <div class="row-title">삼양 AF 14-24mm F2.8 FE</div>
-            <div class="row-sub">쿠팡 · 무료배송 (정가 대비 13%↓)</div>
+            <div class="row-sub">쿠팡</div>
           </div>
-        </div>
-        <div class="row-right">
-          <span class="price">1,110,000원</span>
-          <span aria-hidden="true">↗</span>
-        </div>
-      </a>
+          <div class="chips">
+            <span class="chip chip-off">정가 대비 13%↓</span>
+            <span class="chip chip-ship">무료배송</span>
+            <span class="chip chip-price">1,110,000원</span>
+          </div>
+        </a>
+      </div>
     </section>
 
-    <div class="sec-label">제작 · 촬영 의뢰</div>
-    <section class="stack" id="services">
-      <a class="row" href="https://kmong.com/gig/918821" target="_blank" rel="noopener">
-        <div class="row-left">
+    <section class="sec sec-services" id="services" aria-labelledby="services-label">
+      <div class="sec-head">
+        <h2 class="sec-label" id="services-label"><span class="sec-dot" aria-hidden="true"></span>제작 · 촬영 의뢰</h2>
+        <span class="sec-count">2개</span>
+      </div>
+      <div class="stack grid">
+        <a class="row card tint-amber" href="https://kmong.com/gig/918821" target="_blank" rel="noopener">
           <div class="ico" aria-hidden="true">⚡</div>
+          <div class="top"><span class="go" aria-hidden="true">↗</span></div>
           <div class="row-text">
             <div class="row-title">소상공인 원페이지 + 텔레그램 알림</div>
-            <div class="row-sub">25만 원부터 · 크몽 바로 의뢰</div>
+            <div class="row-sub"><strong>25만 원부터</strong> · 크몽 바로 의뢰</div>
           </div>
-        </div>
-        <div class="row-right"><span aria-hidden="true">↗</span></div>
-      </a>
-      <a class="row" href="https://og-lab.com/" target="_blank" rel="noopener">
-        <div class="row-left">
+        </a>
+        <a class="row card tint-rose" href="https://og-lab.com/" target="_blank" rel="noopener">
           <div class="ico" aria-hidden="true">🎥</div>
+          <div class="top"><span class="go" aria-hidden="true">↗</span></div>
           <div class="row-text">
             <div class="row-title">기업 행사 사진·영상 촬영</div>
-            <div class="row-sub">부산·경남 · 14년 차 촬영감독</div>
+            <div class="row-sub">부산·경남 · <strong>14년 차</strong> 촬영감독</div>
           </div>
-        </div>
-        <div class="row-right"><span aria-hidden="true">↗</span></div>
-      </a>
+        </a>
+      </div>
     </section>
 
     <footer>
